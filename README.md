@@ -41,6 +41,9 @@ src/
     profile.ts
     projects.ts
 public/
+  favicon.svg
+  favicon.png
+  apple-touch-icon.png
   tech/ (37 local technology marks)
   resume/
     narender-korem.pdf

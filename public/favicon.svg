@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1500">
+  <title>Narendar Korem</title>
+  <rect width="1500" height="1500" rx="320" fill="#101220"/>
+  <!-- Navbar monogram in Space Grotesk Bold, outlined for font-independent rendering. -->
+  <g transform="translate(4 1093) skewX(-8) scale(1 -1)">
+    <path fill="#f7f7ff" d="M66 0L66 700L317 700L456 90L474 90L474 700L604 700L604 0L353 0L214 610L196 610L196 0Z"/>
+    <path fill="#c5b6ff" transform="translate(567 0)" d="M66 0L66 700L198 700L198 422L216 422L443 700L612 700L320 355L622 0L448 0L216 284L198 284L198 0Z"/>
+    <path fill="#9164ff" transform="translate(1089 0)" d="M150 -14Q109 -14 81.5 12.5Q54 39 54 81Q54 123 81.5 149.5Q109 176 150 176Q190 176 217 149.5Q244 123 244 81Q244 39 217 12.5Q190 -14 150 -14Z"/>
+  </g>
+</svg>
