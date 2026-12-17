@@ -76,7 +76,7 @@ export default function Stack() {
       <motion.ul
         key={value}
         className="stackGrid"
-        initial={reduced ? false : "hidden"}
+        initial={value === "All" ? false : "hidden"}
         whileInView="shown"
         viewport={{ once: true, margin: "60px" }}
         variants={{ shown: { transition: { staggerChildren: 0.018 } } }}

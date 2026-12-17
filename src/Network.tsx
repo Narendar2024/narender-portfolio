@@ -46,11 +46,18 @@ const services = [
 const hex =
   "M 286 159 Q 300 151 314 159 L 389 202 Q 401 209 401 224 L 401 311 Q 401 326 388 334 L 314 377 Q 300 385 286 377 L 212 334 Q 199 326 199 311 L 199 224 Q 199 209 211 202 Z";
 export default function Network() {
+  const [mounted, mount] = useState(false);
+  useEffect(() => mount(true), []);
+  const [interactive, enable] = useState(false);
   const [selected, select] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null),
     reduced = useReducedMotion();
   useEffect(() => {
     if (reduced) return;
+    const container = ref.current!.parentElement!;
+    const activate = () => enable(true);
+    container.addEventListener("pointerover", activate, { once: true });
+    container.addEventListener("focusin", activate, { once: true });
     function move(e: PointerEvent) {
       if (e.pointerType === "touch") return;
       ref.current!.style.setProperty(
@@ -71,6 +78,8 @@ export default function Network() {
     window.addEventListener("pointermove", move);
     window.addEventListener("scroll", scroll);
     return () => {
+      container.removeEventListener("pointerover", activate);
+      container.removeEventListener("focusin", activate);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", scroll);
     };
@@ -137,7 +146,7 @@ export default function Network() {
               strokeWidth="1.6"
               className="lit"
             />
-            {!reduced && (
+            {mounted && !reduced && (
               <circle r="3" fill="white" className="lit">
                 <animateMotion
                   dur={3 + i * 0.37 + "s"}
@@ -203,7 +212,7 @@ export default function Network() {
           </text>
         </g>
       </svg>
-      {!reduced && (
+      {interactive && !reduced && (
         <Boundary>
           <Suspense fallback={null}>
             <Scene nodes={nodes} />

@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/Narendar2024",
   linkedin: "https://linkedin.com/in/narendar-korem",
   pitch:
-    "I architect scalable Node.js APIs, real-time systems, payment workflows, and the admin platforms behind production web & mobile products.",
+    "I build production backend systems with Node.js, Express.js and NestJS. I specialize in REST APIs, payment integrations, real-time applications and database-driven platforms.",
   summary:
     "Backend developer with 2+ years of experience building and deploying Node.js REST APIs with Express.js and NestJS. Developed booking systems, payment workflows, and real-time services backed by MySQL, PostgreSQL, and Redis.",
 };

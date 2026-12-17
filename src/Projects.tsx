@@ -231,14 +231,23 @@ function Study({
           Sample/masked demo data shown to protect user privacy.
         </p>
       )}
+      <div className="challenge">
+        <h3>{p.challenge.title}</h3>
+        <dl>
+          <dt>Problem</dt>
+          <dd>{p.challenge.problem}</dd>
+          <dt>Solution</dt>
+          <dd>{p.challenge.solution}</dd>
+          <dt>Technical decisions</dt>
+          <dd>{p.challenge.decisions}</dd>
+          <dt>Outcome</dt>
+          <dd>{p.challenge.outcome}</dd>
+        </dl>
+      </div>
       <h3>Architecture</h3>
       <Flow flow={p.flow} />
-      <h3>Engineering highlights</h3>
-      <ul>
-        {p.points.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
+      <h3>Other engineering work</h3>
+      <p className="mb-5">{p.points[2]}</p>
       <Tags items={p.stack} />
       {p.url && (
         <a className="btn mt-6" href={p.url} target="_blank" rel="noreferrer">
@@ -314,7 +323,7 @@ function Feature({ p }: { p: Project }) {
     >
       <motion.div
         className="glass feature"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0.85, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         onPointerMove={(e) => {

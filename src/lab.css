@@ -1,0 +1,224 @@
+.skipLink {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  padding: 14px;
+  background: #261e48;
+  z-index: 30;
+}
+.skipLink:focus {
+  top: 12px;
+}
+.lab h2 {
+  margin-bottom: 12px;
+}
+.experiments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 20px;
+}
+.experiments button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  color: #cecee1;
+  border: 1px solid #ffffff24;
+  background: #ffffff05;
+}
+.experiments button:hover {
+  background: #ffffff10;
+}
+.experiments button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+}
+.lab .demo {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--tone) 14%, transparent),
+      transparent 68%
+    ),
+    #10111e;
+}
+.lab small,
+.position,
+.console li:last-child,
+.console svg,
+.trace b {
+  color: var(--tone);
+}
+.demoControls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.trace {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+}
+.trace > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px 3px;
+  background: #ffffff06;
+  border: 1px solid #ffffff1f;
+  border-radius: 12px;
+  font: 12px var(--mono);
+  color: #cacbe0;
+}
+.trace b {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.trace > div + div:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  height: 2px;
+  width: 22%;
+  background: linear-gradient(90deg, #7657db55, var(--tone), #7657db55);
+  background-size: 200%;
+  animation: transfer 1.8s linear infinite;
+}
+.stepMeter {
+  display: flex;
+  gap: 5px;
+  margin: 24px 0 12px;
+}
+.stepMeter span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff18;
+  transition: background 0.3s;
+}
+.stepMeter .filled {
+  background: var(--tone);
+}
+.position,
+.console {
+  font: 12px/1.5 var(--mono);
+}
+.lab .race h4 {
+  margin-top: 6px;
+}
+.lab .race p {
+  min-height: 7em;
+}
+.console {
+  background: #050710bd;
+  border: 1px solid #ffffff17;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 15px;
+  color: #c8cbe0;
+}
+.console > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.console ol {
+  list-style: decimal-leading-zero;
+  padding-left: 25px;
+  min-height: 5.7em;
+  margin-top: 7px;
+}
+.console li {
+  font: inherit;
+  color: #afb0c5;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.console li::marker {
+  color: #888ca6;
+}
+.challenge {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid #ffffff1e;
+  background: #08091485;
+}
+.challenge h3 {
+  margin-top: 0;
+}
+.challenge dt {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--accent) 55%, white);
+  margin: 16px 0 5px;
+}
+.challenge dd {
+  color: #c4c6d7;
+  line-height: 1.65;
+}
+@media (max-width: 600px) {
+  .experiments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .experiments button {
+    font-size: 12px;
+    padding: 12px 4px;
+    gap: 6px;
+  }
+  .lab .demo {
+    padding: 16px;
+  }
+  .lab .race {
+    padding: 12px;
+  }
+  .trace > div {
+    font-size: 10px;
+    padding: 10px 2px;
+    overflow-wrap: anywhere;
+  }
+  .console {
+    font-size: 11px;
+    padding: 12px;
+  }
+  .lab .race p {
+    min-height: 0;
+  }
+  .challenge {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div {
+    animation: introduce 0.55s ease-out backwards;
+  }
+  .intro > div:nth-child(n + 3) {
+    animation-delay: 0.09s;
+  }
+  .intro > div:nth-child(n + 5) {
+    animation-delay: 0.18s;
+  }
+  @keyframes introduce {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace > div + div:before {
+    animation: none;
+  }
+}

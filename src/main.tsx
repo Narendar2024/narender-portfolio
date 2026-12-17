@@ -1,5 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { motion, MotionConfig, AnimatePresence } from "framer-motion";
 import {
   ArrowDown,
@@ -36,8 +36,9 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
-const nav = ["About", "Skills", "Projects", "Experience", "Contact"];
+const nav = ["About", "Lab", "Skills", "Projects", "Experience", "Contact"];
 const mail = "mailto:" + p.email;
+export { p as profile };
 function Header() {
   const [open, set] = useState(false),
     [active, mark] = useState("");
@@ -67,7 +68,12 @@ function Header() {
   }, []);
   return (
     <header className="glass">
-      <a className="logo" href="#home" onClick={() => set(false)}>
+      <a
+        className="logo"
+        aria-label="Narendar Korem home"
+        href="#home"
+        onClick={() => set(false)}
+      >
         N<span>K</span>
         <b>.</b>
       </a>
@@ -83,7 +89,15 @@ function Header() {
           </a>
         ))}
       </nav>
-      <a className="resume" download href="/resume/narender-korem.pdf">
+      <a
+        className="resume"
+        download="narendar-korem.pdf"
+        href={
+          import.meta.env.DEV
+            ? "/resume/narender-korem.pdf"
+            : "/resume/narendar-korem.pdf"
+        }
+      >
         <Download size={16} />
         Resume
       </a>
@@ -116,8 +130,9 @@ function Social() {
     </div>
   );
 }
-import { Aurora, BookingDemo, Progress } from "./Showcase";
+import { Aurora, Progress } from "./Showcase";
 import "./effects.css";
+import Lab from "./Lab";
 
 function Hero() {
   return (
@@ -126,7 +141,7 @@ function Hero() {
       <div className="hero">
         <motion.div
           className="intro"
-          initial="hidden"
+          initial={false}
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.08 } } }}
         >
@@ -184,7 +199,7 @@ function Block({ id, children }: { id: string; children: ReactNode }) {
   return (
     <motion.section
       id={id.toLowerCase()}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0.85, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "90px" }}
     >
@@ -327,12 +342,15 @@ function Contact() {
     </Block>
   );
 }
-function App() {
+export function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <a className="skipLink" href="#content">
+        Skip to content
+      </a>
       <Header />
       <Progress />
-      <main>
+      <main id="content">
         <Hero />
         <Block id="About">
           <div className="split">
@@ -358,7 +376,9 @@ function App() {
             </div>
           </div>
         </Block>
-        <BookingDemo />
+        <Block id="Lab">
+          <Lab />
+        </Block>
         <Skills />
         <Block id="Projects">
           <Projects />
@@ -398,4 +418,8 @@ function App() {
     </MotionConfig>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+if (!import.meta.env.SSR) {
+  const root = document.getElementById("root")!;
+  if (root.hasChildNodes()) hydrateRoot(root, <App />);
+  else createRoot(root).render(<App />);
+}

@@ -1,4 +1,4 @@
-# narender-portfolio
+# Narendar Korem
 
 Developer portfolio for Narendar Korem, a Node.js backend developer based in Hyderabad, India.
 
@@ -15,6 +15,10 @@ npm run dev
 
 Run `npm run build` for a strict TypeScript check and production output in `dist`. Use `npm run preview` to serve the build locally.
 
+The production build renders HTML with React, then hydrates it in the browser. It generates the sitemap, robots file, Person schema and the corrected résumé URL while retaining the previous PDF link. Change the canonical and sharing URLs in `index.html` together if the domain changes.
+
+The four engineering lab walkthroughs run entirely in the browser. Their events, timings and counts are illustrative. Edit the scenarios in `src/data/lab.ts`.
+
 ## Source tree
 
 ```text
@@ -27,8 +31,11 @@ tsconfig.json
 vite.config.ts
 scripts/
   extract.ps1
+  prerender.mjs
 src/
   main.tsx
+  Lab.tsx
+  lab.css
   Network.tsx
   Scene.tsx
   Showcase.tsx
@@ -38,9 +45,11 @@ src/
   style.css
   effects.css
   data/
+    lab.ts
     profile.ts
     projects.ts
 public/
+  portfolio-card.png
   favicon.svg
   favicon.png
   apple-touch-icon.png

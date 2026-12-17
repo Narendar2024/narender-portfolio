@@ -273,62 +273,6 @@ main > section:not(#home) > small:before {
   border-radius: 18px;
   padding: 6%;
 }
-.diagram {
-  display: grid;
-  grid-template-columns: 43% 43%;
-  justify-content: space-between;
-  gap: 13px 0;
-  align-items: center;
-}
-.request,
-.inventory {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font: 12px var(--mono);
-  color: #bfbdd6;
-  padding: 13px;
-  border-radius: 13px;
-  background: #18182a;
-  border: 1px solid #ffffff1c;
-}
-.inventory {
-  grid-area: 1/2/3/3;
-  background: #251c44;
-  border-color: #a885ff73;
-}
-.request b,
-.inventory b {
-  display: block;
-  margin-top: 4px;
-  color: #f5efff;
-  font-weight: 500;
-}
-.diagram svg {
-  color: #b199ff;
-  flex: none;
-  width: 21px;
-}
-.success svg,
-.success b {
-  color: #6ee9b3;
-}
-.request:after {
-  content: "";
-  position: absolute;
-  left: 100%;
-  width: 34%;
-  height: 2px;
-  background: linear-gradient(90deg, #714afb, #eee8ff, #714afb);
-  background-size: 200%;
-  animation: transfer 2s infinite linear;
-  transform-origin: left;
-  transform: rotate(24deg);
-}
-.request:nth-child(2):after {
-  transform: rotate(-24deg);
-}
 @keyframes transfer {
   to {
     background-position: -200% 0;
@@ -397,15 +341,6 @@ main > section:not(#home) > small:before {
   }
   .race {
     padding: 5%;
-  }
-  .request,
-  .inventory {
-    padding: 10px 5px;
-    gap: 5px;
-    font-size: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
   }
   .race p {
     min-height: 7em;

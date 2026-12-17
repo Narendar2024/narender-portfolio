@@ -1,6 +1,17 @@
 export const projects = [
   {
     name: "BHK Properties",
+    challenge: {
+      title: "How do you search across different property types?",
+      problem:
+        "An apartment and a plot need different listing details. A single form with every possible field makes listings harder to complete and search.",
+      solution:
+        "I built support for custom fields by property type in the NestJS API, with Prisma and PostgreSQL behind the catalog.",
+      decisions:
+        "I tied field configuration to the property type. Search also accounts for geography, expanding to nearby markets when the selected area has limited inventory.",
+      outcome:
+        "Administrators can change the fields for one property type. Buyers can discover nearby listings without starting a new search.",
+    },
     category: "Real Estate",
     accent: "#EC4899",
     secondary: "#E11D48",
@@ -60,6 +71,17 @@ export const projects = [
   },
   {
     name: "Ramesh Makeup Studio & Skill Vault",
+    challenge: {
+      title: "Can an artist take this booking?",
+      problem:
+        "A service can have an open slot while the chosen artist is already booked. Advance and balance payments also arrive at different points in the booking.",
+      solution:
+        "I implemented service-specific slots, conflict detection and artist assignment, with Razorpay webhooks for payments and refunds.",
+      decisions:
+        "I checked availability at the service and artist level. Socket.IO and Redis carried live updates, while BullMQ handled settlement and notification work in the background.",
+      outcome:
+        "Staff can identify conflicts before assigning an artist and track the booking across advance payments, final balances and refunds.",
+    },
     category: "Marketplace & SaaS",
     accent: "#BE185D",
     secondary: "#F43F5E",
@@ -106,6 +128,17 @@ export const projects = [
   },
   {
     name: "AP Messenger",
+    challenge: {
+      title: "What happens to bookmarks after sign-in?",
+      problem:
+        "A guest may save a story before signing in to an account that already has its own bookmarks and reading history.",
+      solution:
+        "I added a merge to the sign-in flow so guest activity carries over to the authenticated account.",
+      decisions:
+        "The merge covers three kinds of activity. Likes and bookmarks reflect explicit choices, while reading history records stories the reader has visited. I preserved both guest and account activity.",
+      outcome:
+        "Readers can continue with their saved stories and history after signing in, without having to find each article again.",
+    },
     category: "Media & News",
     accent: "#DC2626",
     secondary: "#3B82F6",
@@ -160,6 +193,17 @@ export const projects = [
   },
   {
     name: "MyVilej",
+    challenge: {
+      title: "How do you refresh a village feed?",
+      problem:
+        "A village feed combines local posts with content from broader regions. A cached feed can become outdated when a regional post changes.",
+      solution:
+        "I organized content by state, district, constituency, mandal and village, then used Redis to cache mobile feeds.",
+      decisions:
+        "I used revision-based invalidation to mark older feed data as stale and Redis pipelining to batch operations. The five geographic levels also support targeted broadcasts.",
+      outcome:
+        "The app can reuse cached results for repeated reads and refresh affected feeds after changes. Administrators can preview a broadcast for the selected audience.",
+    },
     category: "Community Platform",
     accent: "#10B981",
     secondary: "#0D9488",
